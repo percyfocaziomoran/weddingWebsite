@@ -5,14 +5,15 @@
 
 import styles from "./AddToCalendar.module.css";
 
-//All-day event on 18 Sep 2027. All-day dates use YYYYMMDD, and the END date
+//All-day event on 21 Aug 2027. All-day dates use YYYYMMDD, and the END date
 //is the day AFTER (calendars treat the end as exclusive).
 const EVENT = {
   title: "Elliott & Percy's Wedding",
   location: "Cork, Ireland",
-  description: "We're getting married! More details at our website.",
-  start: "20270918",
-  end: "20270919",
+  description:
+    "We're getting married! More details at our website: elliottandpercy.netlify.app",
+  start: "20270821",
+  end: "20270822",
 };
 
 function icsContent() {

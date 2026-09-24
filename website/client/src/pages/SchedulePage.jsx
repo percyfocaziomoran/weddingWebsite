@@ -1,5 +1,3 @@
-//
-
 import Schedule from "../components/Schedule";
 
 function SchedulePage() {

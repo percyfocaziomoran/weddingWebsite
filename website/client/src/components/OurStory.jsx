@@ -44,14 +44,14 @@ const events = [
     date: "29 July 2026",
     title: "Eli's proposal",
     detail:
-      "Eli took Percy night kayaking in a bioluminescent lake before getting down on one knee.",
+      "Elliott took Percy night kayaking in a bioluminescent lake before getting down on one knee.",
     img: "/loughhyne2.jpg",
   },
   {
     date: "18 August 2026",
     title: "Percy's proposal",
     detail:
-      "Percy took Eli on a scavenger hunt across Cork before proposing in middle of an outdoor feast in a fern garden.",
+      "Percy took Elliott on a scavenger hunt across Cork before proposing in middle of an outdoor feast in a fern garden.",
     img: "/marrymedistant.jpg",
   },
   {
@@ -61,16 +61,22 @@ const events = [
     img: "",
   },
   {
-    date: "17 Sep 2027",
+    date: "20 August 2027",
     title: "Rehearsal Dinner",
     detail: "",
     img: "",
   },
   {
-    date: "18 Sep 2027",
+    date: "21 August 2027",
     title: "We get married!",
-    detail: "Cork, Ireland",
+    detail: "The Address Hotel, Cork",
     img: "/sticker10.jpg",
+  },
+  {
+    date: "22 August 2027",
+    title: "Day After Shenanigans",
+    detail: "",
+    img: "",
   },
 ];
 

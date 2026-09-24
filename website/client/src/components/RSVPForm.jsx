@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import styles from "./RSVPForm.module.css";
+import FAQ from "./FAQ";
 import Schedule from "./Schedule";
 
 //Empty in dev (Vite proxy handles /api); set VITE_API_URL in prod if the API lives elsewhere
@@ -83,8 +84,13 @@ function RSVPForm() {
       const data = await res.json();
       setGuestId(data.guest._id);
       setIsAttending(data.guest.attending);
-      if (data.guest.attending) localStorage.setItem("rsvpAttending", "true");
-      else localStorage.removeItem("rsvpAttending");
+      if (data.guest.attending) {
+        localStorage.setItem("rsvpAttending", "true");
+        localStorage.setItem("rsvpName", data.guest.name);
+      } else {
+        localStorage.removeItem("rsvpAttending");
+        localStorage.removeItem("rsvpName");
+      }
       setStatus("success");
     } catch {
       setStatus("error");
@@ -131,6 +137,7 @@ function RSVPForm() {
         <p>Thank you for your RSVP! We look forward to seeing you :P </p>
         <button onClick={handleEdit}>Edit RSVP</button>
         {isAttending && <Schedule />}
+        {isAttending && <FAQ />}
       </div>
     );
 

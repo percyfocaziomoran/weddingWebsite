@@ -74,7 +74,7 @@ function Home() {
             <p className={styles.welcome}>
               We&apos;re so happy you&apos;re here. Come celebrate with us!
             </p>
-            <p className={styles.dates}>18 September 2027</p>
+            <p className={styles.dates}>21 August 2027</p>
             <p className={styles.location}>Cork, Ireland</p>
             <Link to="/rsvp" className={styles.cta}>
               RSVP

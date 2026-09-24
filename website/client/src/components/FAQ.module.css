@@ -1,0 +1,84 @@
+.faq {
+  background-color: #0e4d4a; /* deep storybook teal */
+  background-image: url("/heart-pattern.svg"); /* subtle repeating hearts */
+  background-size: 15px 15px;
+  padding: 48px clamp(24px, 12vw, 180px);
+  min-height: 80vh;
+  text-align: center;
+}
+
+.faq h1 {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--ivory);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.5rem;
+}
+
+/* Intro line sits on the coloured background, so keep it light */
+.intro {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--cream);
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+/* ---- Question list ---- */
+.list {
+  max-width: 640px;
+  margin: 2rem auto 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+/* Card in parchment, with a gold accent edge, matching the other pages */
+.item {
+  background-color: var(--ivory);
+  border: 1px solid #e5ddc8;
+  border-left: 5px solid #f2d98d;
+  border-radius: 0 14px 14px 0;
+  padding: 0.9rem 1.25rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.question {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  color: var(--green);
+  cursor: pointer;
+  list-style: none;
+}
+
+.question::-webkit-details-marker {
+  display: none;
+}
+
+/* Simple plus/minus indicator that flips when the item is open */
+.question::before {
+  content: "+ ";
+  color: #f2d98d;
+  font-weight: 700;
+}
+
+.item[open] .question::before {
+  content: "\2212 "; /* minus sign */
+}
+
+.answer {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.5;
+  color: var(--green-light);
+  margin: 0.5rem 0 0;
+}
+
+@media (max-width: 480px) {
+  .item {
+    border-left: 5px solid #f2d98d;
+    border-radius: 0 14px 14px 0;
+  }
+}

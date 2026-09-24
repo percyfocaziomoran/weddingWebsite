@@ -1,0 +1,99 @@
+.fund {
+  background-color: #6b4f0e; /* rich storybook gold */
+  background-image: url("/heart-pattern.svg"); /* subtle repeating hearts */
+  background-size: 15px 15px;
+  padding: 48px clamp(24px, 12vw, 180px);
+  min-height: 80vh;
+  text-align: center;
+}
+
+.fund h1 {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  color: var(--ivory);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  margin-bottom: 0.5rem;
+}
+
+/* Intro line sits on the coloured background, so keep it light */
+.intro {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--cream);
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+/* ---- Gift grid ---- */
+.grid {
+  max-width: 720px;
+  margin: 2rem auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  text-align: left;
+}
+
+/* Card in parchment, with a gold accent edge, matching the other pages */
+.card {
+  background-color: var(--ivory);
+  border: 1px solid #e5ddc8;
+  border-left: 5px solid #f2d98d;
+  border-radius: 0 14px 14px 0;
+  padding: 1.1rem 1.35rem;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+}
+
+.cardTitle {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--green);
+  margin: 0 0 0.25rem;
+}
+
+.cardPrice {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #8a6a1f;
+  margin: 0 0 0.4rem;
+}
+
+.cardDescription {
+  font-family: var(--serif);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--green-light);
+  margin: 0 0 1rem;
+  flex: 1;
+}
+
+.button {
+  align-self: flex-start;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--ivory);
+  background-color: var(--green);
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  background-color: var(--green-light);
+}
+
+@media (max-width: 480px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
