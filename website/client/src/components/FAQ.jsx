@@ -12,13 +12,14 @@ const questions = [
           <strong className={styles.dressLabel}>
             Welcome party · 20 August
           </strong>
-          More details coming soon!
+          Dressy Casual! Wear a dressy but comfortable outfit. Think blouses or
+          button ups with nice pants, or a mid length dress.
         </span>
         <span className={styles.dressCode}>
           <strong className={styles.dressLabel}>Wedding · 21 August</strong>
-          Our guest dress code is Colourful and Vibrant! Please wear colours
-          and we encourage you to wear fun pieces you wouldn&apos;t usually
-          find.
+          Formal Attire, but Colourful and Vibrant! Think suits, mid length to
+          long dresses, and dressy jumpsuits. Please wear colours and we
+          encourage you to wear fun pieces you wouldn&apos;t usually find.
         </span>
       </>
     ),
@@ -36,7 +37,7 @@ const questions = [
   {
     question: "Where should I stay?",
     answer:
-      "The venue, Address Hotel, has some discounted hotel stays and would be the easiest place to stay! If this is out of your budget, we also recommend Premier Inn Cork City Centre. Any questions -- contact Percy on Signal or WhatsApp (+353 087 486 1006)",
+      "The venue, Address Hotel, has some discounted hotel stays and would be the easiest place to stay! If this is out of your budget, we also recommend Premier Inn Cork City Centre.",
   },
   {
     question: "Is there parking or transport on the day?",
@@ -47,12 +48,11 @@ const questions = [
     question: "Should I rent a car?",
     answer: (
       <>
-        If you can, we&apos;d recommend skipping the car! Cork city is easy to
-        get around on foot, by bus or by taxi, and our venue is only a short
-        taxi ride from the train station and city centre. Buses also run
-        straight from Cork Airport into the city, and parking at the venue is
-        limited. You can find all the details on our{" "}
-        <Link to="/travel">Travel page</Link>.
+        If you can, we&apos;d recommend skipping the car! Cork city is very
+        walkable, and our venue is only a short taxi ride from the train station
+        and city centre. Buses also run straight from Cork Airport into the
+        city, and parking at the venue is limited. You can find all the details
+        on our <Link to="/travel">Travel page</Link>.
       </>
     ),
   },
@@ -62,8 +62,8 @@ const questions = [
       <>
         Loads! Cork has amazing food, cosy pubs, history and gorgeous day trips
         along the coast. We&apos;ve put together our favourite spots, from the
-        market where we had our first date to the lake where Eli proposed, in
-        our <Link to="/visiting-cork">guide to visiting Cork</Link>. For help
+        market where we had our first date to the garden where Percy proposed,
+        in our <Link to="/visiting-cork">guide to visiting Cork</Link>. For help
         getting here and getting around, see our{" "}
         <Link to="/travel">Travel page</Link>.
       </>
@@ -86,9 +86,7 @@ function FAQ() {
   return (
     <section className={styles.faq}>
       <h1>FAQ</h1>
-      <p className={styles.intro}>
-        A few answers ahead of time — more to come as we nail down the details!
-      </p>
+      <p className={styles.intro}>A few common questions answered!</p>
 
       <div className={styles.list}>
         {questions.map((item, i) => (
@@ -98,6 +96,12 @@ function FAQ() {
           </details>
         ))}
       </div>
+      <p className={styles.intro}>
+        If this doesn't answer your question, email{" "}
+        <Link to="mailto:elliottpercy2027@gmail.com">
+          elliottpercy2027@gmail.com
+        </Link>
+      </p>
     </section>
   );
 }

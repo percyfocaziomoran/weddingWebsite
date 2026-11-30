@@ -1,48 +1,84 @@
-.wrap {
+/* Compact "Add to calendar" row at the bottom of an event card */
+.row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 1.5rem auto 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.9rem;
+  padding-top: 0.8rem;
+  border-top: 1px dashed rgba(7, 58, 0, 0.18);
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.label svg {
+  width: 18px;
+  height: 18px;
+  color: #33306b;
+}
+
+.buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  box-sizing: border-box;
+  padding: 0.3rem 0.95rem;
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 0.92rem;
   font-weight: 600;
   text-decoration: none;
-  color: var(--green);
-  background-color: var(--ivory);
-  border: 2px solid var(--silver);
+  color: #33306b;
+  background-color: transparent;
+  border: 1.5px solid rgba(51, 48, 107, 0.45);
   border-radius: 999px;
-  padding: 0.55rem 1.5rem;
+  white-space: nowrap;
   cursor: pointer;
   transition:
-    transform 0.15s ease,
-    background-color 0.15s ease;
+    background-color 0.15s ease,
+    border-color 0.15s ease;
 }
 
 @media (hover: hover) {
   .button:hover {
-    transform: translateY(-2px);
-    background-color: #fff;
+    background-color: rgba(51, 48, 107, 0.08);
+    border-color: #33306b;
   }
 }
 
 .button:active {
-  background-color: #fff;
+  background-color: rgba(51, 48, 107, 0.12);
 }
 
-@media (max-width: 480px) {
-  .wrap {
-    flex-direction: column;
-    align-items: stretch;
-    max-width: 320px;
-    gap: 10px;
+.button:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: 2px;
+}
+
+/* Phones: buttons share the full width, easy to tap */
+@media (max-width: 560px) {
+  .buttons {
+    width: 100%;
   }
 
   .button {
-    text-align: center;
-    padding: 0.75rem 1.5rem;
+    flex: 1;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0.3rem 0.6rem;
   }
 }

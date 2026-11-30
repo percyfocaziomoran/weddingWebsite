@@ -19,7 +19,7 @@ function buildConfirmation(guest) {
         `Guests attending: ${guest.amountAttending || 1}`,
         guest.dietary ? `Dietary needs: ${guest.dietary}` : null,
         "",
-        "18 September 2027 — Cork, Ireland. We can't wait to see you!",
+        "21 August 2027 — Cork, Ireland. We can't wait to see you!",
         "",
         "If you need to change anything, just RSVP again with the same email.",
       ]

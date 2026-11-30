@@ -37,46 +37,189 @@
   margin: 0 auto 1rem;
 }
 
-/* ---- Detail cards ---- */
-.grid {
-  max-width: 640px;
-  margin: 2rem auto 0;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
+/* ---- Event cards ---- */
+.events {
+  list-style: none;
+  max-width: 600px;
+  margin: 2.25rem auto 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
   text-align: left;
 }
 
-/* Card in parchment, with a gold accent edge, matching the other pages */
-.card {
+/* Parchment card with a gold accent edge, matching the other pages */
+.event {
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
   background-color: var(--ivory);
   border: 1px solid #e5ddc8;
   border-left: 5px solid #f2d98d;
   border-radius: 0 14px 14px 0;
-  padding: 0.9rem 1.25rem;
+  padding: 1.1rem 1.25rem 1.2rem;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
 
-.cardTitle {
-  font-family: var(--display);
-  font-size: 1.2rem;
-  color: var(--green);
-  margin: 0 0 0.25rem;
+/* Little tear-off calendar page */
+.date {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  width: 58px;
+  overflow: hidden;
+  text-align: center;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-.cardInfo {
+.month {
+  padding: 3px 0 2px;
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #fff;
+  background-color: var(--blush);
+}
+
+.day {
+  padding: 2px 0 5px;
+  font-family: var(--display);
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #33306b;
+}
+
+.eventBody {
+  flex: 1;
+  min-width: 0;
+}
+
+.weekday {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.eventTitle {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--green);
+  margin: 0.1rem 0 0.75rem;
+}
+
+/* Location / time / attire rows */
+.details {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 0.6rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(7, 58, 0, 0.18);
+}
+
+.row dt {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: start;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.row dt svg {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  color: #33306b;
+}
+
+.row dd {
+  margin: 0;
   font-family: var(--serif);
   font-size: 1.05rem;
   line-height: 1.5;
   color: var(--green-light);
-  margin: 0;
+}
+
+.mapLink,
+.footnote a {
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.mapLink {
+  color: var(--green);
+  text-decoration-color: var(--blush);
+}
+
+.footnote {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--cream);
+  max-width: 520px;
+  margin: 2rem auto 0;
+}
+
+.footnote a {
+  color: #f2d98d;
+}
+
+@media (hover: hover) {
+  .mapLink:hover {
+    color: var(--blush);
+  }
 }
 
 @media (max-width: 560px) {
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 0.8rem;
+  .events {
     margin-top: 1.5rem;
+    gap: 0.9rem;
+  }
+
+  .event {
+    gap: 0.85rem;
+    padding: 1rem 1rem 1.1rem;
+  }
+
+  .date {
+    width: 50px;
+  }
+
+  .day {
+    font-size: 1.45rem;
+  }
+
+  .eventTitle {
+    font-size: 1.3rem;
+  }
+
+  /* Stack each label above its detail so the text gets the full width */
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
   }
 }
 

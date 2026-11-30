@@ -23,8 +23,10 @@ app.use(express.json());
 //routes here
 const rsvpRoutes = require("./routes/rsvp");
 const guestListRoutes = require("./routes/guestlist");
+const statsRoutes = require("./routes/stats");
 app.use("/api/rsvp", rsvpRoutes);
 app.use("/api/guestlist", guestListRoutes);
+app.use("/api/stats", statsRoutes);
 
 const mongoose = require("mongoose");
 

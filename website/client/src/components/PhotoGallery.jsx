@@ -15,31 +15,24 @@ const photos = [
   { src: "/pug5.jpg", caption: "Potato half asleep" },
   { src: "/pug6.jpg", caption: "Potato fully asleep" },
   { src: "/fudge8.jpg", caption: "" },
-
   { src: "/fudge3.jpg", caption: "blep" },
   { src: "/pug7.jpg", caption: "Hazel lookin cute" },
   { src: "/pug8.jpg", caption: "Potato staring into my soul" },
   { src: "/fudge4.jpg", caption: "" },
-
   { src: "/pug9.jpg", caption: "The most cozy Hazel" },
   { src: "/fudge5.jpg", caption: "All by herselfffff" },
-
   { src: "/pug10.jpg", caption: "" },
-
   { src: "/pug11.jpg", caption: "Staring into your soul" },
   { src: "/pug12.jpg", caption: "" },
   { src: "/fudge6.jpg", caption: "Fudge when she sees a hand" },
-
   { src: "/pug13.jpg", caption: "Hazel being cute" },
   { src: "/pug14.jpg", caption: "Potato side eyeing" },
   { src: "/fudge7.jpg", caption: "" },
-  { src: "/fudgegaggy.jpg", caption: "" },
-
+  { src: "/fudgegaggy.jpg", caption: "Fudge with Gaggy" },
   { src: "/us1.jpg", caption: "Póg 2026" },
   { src: "/us2.jpg", caption: "Kerry 2026" },
   { src: "/us3.jpg", caption: "Wilde 2026" },
   { src: "/us4.jpg", caption: "Beach Picnic 2026" },
-
   { src: "marrymephoto.jpg", caption: "Percy's proposal picnic" },
   { src: "marrymedistant.jpg", caption: "" },
   { src: "loughhyne1.jpg", caption: "Elliott's proposal location: Lough Hyne" },
@@ -60,7 +53,9 @@ function PhotoGallery() {
         </span>
         <span className={styles.dogsText}>
           <span className={styles.dogsKicker}>Our Dogs</span>
-          <span className={styles.dogsTitle}>Meet Hazel, Potato &amp; Fudge</span>
+          <span className={styles.dogsTitle}>
+            Meet Hazel, Potato &amp; Fudge
+          </span>
         </span>
         <span className={styles.dogsArrow} aria-hidden="true">
           →

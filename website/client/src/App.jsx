@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Nav from "./components/Nav";
+import PageViewTracker from "./components/PageViewTracker";
 import HomePage from "./pages/HomePage";
 import OurStoryPage from "./pages/OurStoryPage";
 import FAQPage from "./pages/FAQPage";
@@ -17,6 +18,7 @@ function App() {
   return (
     <BrowserRouter>
       <Nav />
+      <PageViewTracker />
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/our-story" element={<OurStoryPage />} />

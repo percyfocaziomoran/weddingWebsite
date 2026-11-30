@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import styles from "./AdminDashboard.module.css";
+import PageStats from "./PageStats";
+import { NO_TRACK_KEY } from "./PageViewTracker";
 
 //Empty in dev (Vite proxy handles /api); set VITE_API_URL in prod if the API lives elsewhere
 const API_URL = import.meta.env.VITE_API_URL || "";
@@ -10,6 +12,7 @@ const API_URL = import.meta.env.VITE_API_URL || "";
 function AdminDashboard() {
   const [secret, setSecret] = useState("");
   const [guests, setGuests] = useState(null);
+  const [stats, setStats] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -24,6 +27,23 @@ function AdminDashboard() {
       if (res.status === 401) throw new Error("Wrong password.");
       if (!res.ok) throw new Error("Failed to load RSVPs.");
       setGuests(await res.json());
+
+      //Don't count the couple's own browsing in the page stats
+      try {
+        localStorage.setItem(NO_TRACK_KEY, "1");
+      } catch {
+        //storage blocked: nothing to do
+      }
+
+      //Page visit stats (a failure here shouldn't hide the RSVPs)
+      try {
+        const statsRes = await fetch(`${API_URL}/api/stats`, {
+          headers: { "x-admin-secret": secret },
+        });
+        if (statsRes.ok) setStats(await statsRes.json());
+      } catch {
+        setStats(null);
+      }
     } catch (err) {
       setError(err.message);
       setGuests(null);
@@ -85,6 +105,8 @@ function AdminDashboard() {
         {headcount} total guests coming
       </p>
       {error && <p className={styles.error}>{error}</p>}
+      {/* Scrolls sideways on its own on small screens */}
+      <div className={styles.tableWrap}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -122,6 +144,13 @@ function AdminDashboard() {
           ))}
         </tbody>
       </table>
+      </div>
+
+      {stats ? (
+        <PageStats stats={stats} />
+      ) : (
+        <p className={styles.summary}>Page visit stats aren&apos;t available right now.</p>
+      )}
     </div>
   );
 }
