@@ -8,15 +8,24 @@ const escapeRegex = require("../utils/escapeRegex");
 const requireAdmin = require("../utils/requireAdmin");
 const sendEmail = require("../utils/sendEmail");
 
+//"Yes"/"No" summary of one person's answers, e.g. "Welcome Party: yes · Wedding: no"
+function personLine(p) {
+  const yn = (b) => (b ? "yes" : "no");
+  const diet = p.dietary ? ` · Dietary needs: ${p.dietary}` : "";
+  return `- ${p.name}: Welcome Party (Fri 20 Aug): ${yn(p.welcomeParty)} · Wedding (Sat 21 Aug): ${yn(p.wedding)}${diet}`;
+}
+
 //Builds the confirmation email text/html from a saved guest document.
 function buildConfirmation(guest) {
+  const people = guest.people || [];
   const lines = guest.attending
     ? [
         `Hi ${guest.name},`,
         "",
         "Thank you for your RSVP to Elliott & Percy's wedding!",
         "",
-        `Guests attending: ${guest.amountAttending || 1}`,
+        "Here's what you told us:",
+        ...people.map(personLine),
         guest.dietary ? `Dietary needs: ${guest.dietary}` : null,
         "",
         "21 August 2027 — Cork, Ireland. We can't wait to see you!",
@@ -31,11 +40,13 @@ function buildConfirmation(guest) {
         "If your plans change, you can RSVP again with the same email.",
       ];
   const text = lines.filter((l) => l !== null).join("\n");
+  const escapeHtml = (t) =>
+    t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   return {
     to: guest.email,
     subject: "Your wedding RSVP is confirmed",
     text,
-    html: `<p>${text.replace(/\n/g, "<br>")}</p>`,
+    html: `<p>${escapeHtml(text).replace(/\n/g, "<br>")}</p>`,
   };
 }
 
@@ -49,11 +60,13 @@ function sendConfirmations(guest) {
     sendEmail({
       to: process.env.COUPLE_EMAIL,
       subject: `New RSVP: ${guest.name}`,
-      text: `${guest.name} (${guest.email}) responded: ${
-        guest.attending
-          ? `attending, ${guest.amountAttending || 1} guest(s)`
-          : "not attending"
-      }.`,
+      text: [
+        `${guest.name} (${guest.email}) responded:`,
+        ...(guest.people || []).map(personLine),
+        guest.dietary ? `Dietary needs: ${guest.dietary}` : null,
+      ]
+        .filter((l) => l !== null)
+        .join("\n"),
     }).catch((e) => console.error("Couple notification failed:", e.message));
   }
 }
@@ -68,36 +81,85 @@ router.get("/", requireAdmin, async (req, res) => {
   }
 });
 
+//Checks an RSVP against the guest's invite and turns it into what we save.
+//Only these fields are accepted: email and people (each with name, welcomeParty,
+//wedding and dietary). Throws a friendly
+//error (err.status = 400) if something's wrong.
+function buildRsvp(body, invite) {
+  const fail = (msg) => {
+    const err = new Error(msg);
+    err.status = 400;
+    throw err;
+  };
+
+  if (!Array.isArray(body.people)) fail("Please tell us who is coming.");
+
+  //Rows left blank (no name) are spots on the invite nobody is using
+  const people = body.people
+    .map((p) => ({
+      name: typeof p?.name === "string" ? p.name.trim() : "",
+      welcomeParty: p?.welcomeParty,
+      wedding: p?.wedding,
+      dietary:
+        typeof p?.dietary === "string" ? p.dietary.trim().slice(0, 300) : "",
+    }))
+    .filter((p) => p.name);
+
+  if (people.length === 0) fail("Please enter at least one name.");
+  if (people.length > invite.maxGuests) {
+    fail(`Your invite allows up to ${invite.maxGuests} guest(s).`);
+  }
+  for (const p of people) {
+    if (p.name.length > 100) fail("Please keep names under 100 characters.");
+    if (typeof p.welcomeParty !== "boolean" || typeof p.wedding !== "boolean") {
+      fail(`Please answer both questions for ${p.name}.`);
+    }
+  }
+
+  const coming = people.filter((p) => p.welcomeParty || p.wedding);
+
+  return {
+    email: invite.email,
+    name: people[0].name,
+    people,
+    attending: coming.length > 0,
+    amountAttending: coming.length,
+    dietary: "", //now stored per person (clears any old party-wide note)
+    submittedAt: new Date(),
+  };
+}
+
+//Saves an RSVP for this email: updates it if they've responded before,
+//otherwise creates it. Guests can re-submit to change their answers.
+async function saveRsvp(body, email) {
+  const invite = await GuestList.findOne({ email });
+  if (!invite) {
+    const err = new Error("Email not found on guest list");
+    err.status = 403;
+    throw err;
+  }
+  const payload = buildRsvp(body, invite);
+  const guest = await Guest.findOneAndUpdate({ email: invite.email }, payload, {
+    new: true,
+    upsert: true,
+    runValidators: true,
+    setDefaultsOnInsert: true,
+  });
+  sendConfirmations(guest); //email the guest (and couple) — non-blocking
+  return guest;
+}
+
 router.post("/", async (req, res) => {
   try {
-    const invite = await GuestList.findOne({
-      email: req.body.email.toLowerCase().trim(),
-    });
-    if (!invite) {
-      return res.status(403).json({ error: "Email not found on guest list" });
-    }
-    if (req.body.amountAttending > invite.maxGuests) {
-      return res.status(400).json({
-        error: `Your invite allows up to ${invite.maxGuests} guests.`,
-      });
-    }
-
-    const email = req.body.email.toLowerCase().trim();
-    const payload = { ...req.body, email };
-
-    //Update the RSVP if this email already responded, otherwise create it.
-    //This lets guests re-submit to change their answer (as the email invites).
-    const guest = await Guest.findOneAndUpdate({ email }, payload, {
-      new: true,
-      upsert: true,
-      runValidators: true,
-      setDefaultsOnInsert: true,
-    });
-
-    sendConfirmations(guest); //email the guest (and couple) — non-blocking
+    const email =
+      typeof req.body?.email === "string"
+        ? req.body.email.toLowerCase().trim()
+        : "";
+    if (!email) return res.status(400).json({ error: "Please enter your email." });
+    const guest = await saveRsvp(req.body, email);
     res.status(201).json({ message: "RSVP received!", guest });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(err.status || 400).json({ error: err.message });
   }
 });
 
@@ -127,17 +189,15 @@ router.delete("/:id", requireAdmin, async (req, res) => {
   }
 });
 
-//update
+//update an existing RSVP (same checks as a new one; the email can't change)
 router.put("/:id", async (req, res) => {
   try {
-    const guest = await Guest.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-    });
-    if (!guest) return res.status(404).json({ error: "RSVP not found :( " });
-    sendConfirmations(guest); //send an updated confirmation on edits too
+    const existing = await Guest.findById(req.params.id);
+    if (!existing) return res.status(404).json({ error: "RSVP not found :( " });
+    const guest = await saveRsvp(req.body, existing.email);
     res.json({ message: "RSVP updated :) ", guest });
   } catch (err) {
-    res.status(400).json({ error: err.message });
+    res.status(err.status || 400).json({ error: err.message });
   }
 });
 

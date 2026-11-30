@@ -1,6 +1,7 @@
 /* Shared card look, matching RSVPForm */
 .card {
-  max-width: 960px;
+  text-align: left;
+  max-width: 1040px;
   margin: 2rem auto;
   padding: 2.5rem;
   background-color: #fdfbf5; /* soft ivory */
@@ -118,14 +119,56 @@
   -webkit-overflow-scrolling: touch;
 }
 
-.table td,
-.table th {
+/* Keep short columns on one line; names and dietary notes can wrap */
+.table th,
+.table td:nth-child(2),
+.table td:nth-child(6) {
   white-space: nowrap;
+}
+
+.table td {
+  vertical-align: top;
 }
 
 @media (max-width: 600px) {
   .card {
     margin: 1rem 12px;
     padding: 1.25rem;
+  }
+}
+
+/* Headcount per event */
+.headcounts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: -0.5rem 0 1.5rem;
+}
+
+.headcount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  background-color: #fff;
+  border: 1px solid #e5ddc8;
+  border-radius: 10px;
+}
+
+.headcountValue {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.headcountLabel {
+  font-size: 0.9rem;
+  color: #4a5a42;
+}
+
+@media (max-width: 600px) {
+  .headcountValue {
+    font-size: 1.5rem;
   }
 }

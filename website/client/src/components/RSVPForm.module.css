@@ -3,7 +3,8 @@
   display: flex;
   flex-direction: column;
   gap: 1.1rem;
-  max-width: 440px;
+  max-width: 480px;
+  text-align: left;
   margin: 2rem auto;
   padding: 2.5rem;
   background-color: #fdfbf5; /* soft ivory */
@@ -72,12 +73,6 @@
   background-color: #0b5500;
 }
 
-/* The "Max: N" helper text under the guest count */
-.form span {
-  font-weight: 400;
-  font-size: 0.85rem;
-  color: #6b7a63;
-}
 
 /* Error / not-found notes */
 .message {
@@ -152,5 +147,191 @@
 
   .thanks {
     padding: 1.5rem 1.25rem;
+  }
+}
+
+/* ---- Who's coming to what ---- */
+.formIntro {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.inviteEmail {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  color: #6b7a63;
+  overflow-wrap: anywhere;
+}
+
+/* One box per person on the invite */
+.person {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 1rem 1rem 1.1rem;
+  min-width: 0;
+  background-color: #fff;
+  border: 1px solid #e5ddc8;
+  border-left: 4px solid #f2d98d;
+  border-radius: 0 10px 10px 0;
+}
+
+.personTitle {
+  padding: 0 0.4rem;
+  margin-left: -0.4rem;
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #073a00;
+}
+
+.form input::placeholder {
+  color: #9aa592;
+}
+
+/* "Welcome Party  Fri 20 Aug   [Yes] [No]" */
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.questionText {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.questionWhen {
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: #6b7a63;
+}
+
+.choices {
+  display: flex;
+  gap: 8px;
+}
+
+/* Yes / No pills: the real radio button is hidden but still works with
+   the keyboard and screen readers */
+.form .choice {
+  position: relative;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  min-height: 44px;
+  padding: 0 1rem;
+  box-sizing: border-box;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #073a00;
+  background-color: #fdfbf5;
+  border: 1.5px solid #cdbfa3;
+  border-radius: 999px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    color 0.12s ease;
+}
+
+.form .choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  min-height: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.form .choiceOn {
+  color: #fdfbf5;
+  background-color: #073a00;
+  border-color: #073a00;
+}
+
+.form .choice:has(input:focus-visible) {
+  outline: 2px solid #d98b8b;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .form .choice:not(.choiceOn):hover {
+    border-color: #073a00;
+  }
+}
+
+.choiceText {
+  position: relative;
+  pointer-events: none;
+}
+
+.button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Answers shown on the thank-you card */
+.summaryList {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.summaryList li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.85rem;
+  background-color: #fff;
+  border: 1px solid #e5ddc8;
+  border-radius: 8px;
+  font-family: var(--serif);
+}
+
+.summaryList span {
+  font-size: 0.92rem;
+  color: #4a5a42;
+}
+
+@media (max-width: 600px) {
+  .person {
+    padding: 0.85rem 0.85rem 1rem;
+  }
+
+  /* Pills share the row under the question on narrow screens */
+  .question {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .choices {
+    width: 100%;
+  }
+
+  .form .choice {
+    flex: 1;
   }
 }

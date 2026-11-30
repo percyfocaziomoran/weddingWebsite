@@ -90,20 +90,67 @@ function AdminDashboard() {
     );
   }
 
-  //Summary counts
+  //Who's coming to each event. Older RSVPs (sent before the per-person form)
+  //have no people list: they count towards the wedding with their party size.
+  const peopleFor = (g) =>
+    g.people && g.people.length
+      ? g.people
+      : g.attending
+        ? [{ name: g.name, welcomeParty: null, wedding: true, legacy: g.amountAttending || 1 }]
+        : [];
+  const countFor = (key) =>
+    guests.reduce(
+      (sum, g) =>
+        sum +
+        peopleFor(g).reduce(
+          (n, p) => n + (p[key] ? (key === "wedding" && p.legacy) || 1 : 0),
+          0,
+        ),
+      0,
+    );
   const attendingGuests = guests.filter((g) => g.attending);
-  const headcount = attendingGuests.reduce(
-    (sum, g) => sum + (g.amountAttending || 1),
-    0,
-  );
+  const welcomePartyCount = countFor("welcomeParty");
+  const weddingCount = countFor("wedding");
+
+  //"Sam Kelly: vegetarian" per person; older RSVPs had one note for the party
+  const dietaryFor = (g) => {
+    const notes = (g.people || [])
+      .filter((p) => p.dietary)
+      .map((p) => `${p.name}: ${p.dietary}`);
+    if (g.dietary) notes.push(g.dietary);
+    return notes.length ? notes.join("; ") : "-";
+  };
+
+  //"Aoife, Sam" for one event, or "-" if nobody from this RSVP is going
+  const namesFor = (g, key) => {
+    const going = peopleFor(g).filter((p) => p[key]);
+    if (!going.length) {
+      return peopleFor(g).some((p) => p[key] === null) ? "?" : "-";
+    }
+    return going
+      .map((p) => (p.legacy > 1 ? `${p.name} +${p.legacy - 1}` : p.name))
+      .join(", ");
+  };
 
   return (
     <div className={styles.card}>
       <h2 className={styles.heading}>RSVPs</h2>
       <p className={styles.summary}>
-        {guests.length} responses · {attendingGuests.length} attending ·{" "}
-        {headcount} total guests coming
+        {guests.length} responses · {attendingGuests.length} coming to at
+        least one event
       </p>
+      <div className={styles.headcounts}>
+        <div className={styles.headcount}>
+          <span className={styles.headcountValue}>{welcomePartyCount}</span>
+          <span className={styles.headcountLabel}>
+            Welcome Party · Fri 20 Aug
+          </span>
+        </div>
+        <div className={styles.headcount}>
+          <span className={styles.headcountValue}>{weddingCount}</span>
+          <span className={styles.headcountLabel}>Wedding · Sat 21 Aug</span>
+        </div>
+      </div>
       {error && <p className={styles.error}>{error}</p>}
       {/* Scrolls sideways on its own on small screens */}
       <div className={styles.tableWrap}>
@@ -112,8 +159,8 @@ function AdminDashboard() {
           <tr>
             <th>Name</th>
             <th>Email</th>
-            <th>Attending</th>
-            <th>Party</th>
+            <th>Welcome Party</th>
+            <th>Wedding</th>
             <th>Dietary</th>
             <th>Submitted</th>
             <th></th>
@@ -124,9 +171,9 @@ function AdminDashboard() {
             <tr key={g._id}>
               <td>{g.name}</td>
               <td>{g.email}</td>
-              <td>{g.attending ? "Yes" : "No"}</td>
-              <td>{g.attending ? g.amountAttending || 1 : "-"}</td>
-              <td>{g.dietary || "-"}</td>
+              <td>{namesFor(g, "welcomeParty")}</td>
+              <td>{namesFor(g, "wedding")}</td>
+              <td>{dietaryFor(g)}</td>
               <td>
                 {g.submittedAt
                   ? new Date(g.submittedAt).toLocaleDateString()

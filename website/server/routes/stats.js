@@ -39,15 +39,16 @@ function daysBefore(day, n) {
   return d.toISOString().slice(0, 10);
 }
 
-//Light flood protection: at most 120 counted visits per minute from one
-//connection. The address is only held in memory for that minute, never saved.
-const recent = new Map();
-setInterval(() => recent.clear(), 60 * 1000).unref();
-function tooMany(req) {
-  const key = req.ip || "unknown";
-  const n = (recent.get(key) || 0) + 1;
-  recent.set(key, n);
-  return n > 120;
+//Light flood protection: stop counting after 2,000 visits in one minute
+//across the whole site. That's far more than all your guests opening every
+//page at once, but stops a runaway script filling the database. No addresses
+//or other details are looked at or stored.
+const MAX_PER_MINUTE = 2000;
+let thisMinute = 0;
+setInterval(() => (thisMinute = 0), 60 * 1000).unref();
+function tooMany() {
+  thisMinute += 1;
+  return thisMinute > MAX_PER_MINUTE;
 }
 
 //Count a visit. Always answers 204 so a hiccup here never affects the website.
@@ -55,7 +56,7 @@ router.post("/view", async (req, res) => {
   res.status(204).end();
   try {
     const path = typeof req.body?.path === "string" ? req.body.path : "";
-    if (!PAGES[path] || tooMany(req)) return;
+    if (!PAGES[path] || tooMany()) return;
     await PageView.updateOne(
       { path, day: irishDay() },
       { $inc: { count: 1 } },
