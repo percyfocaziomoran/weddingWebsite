@@ -4,6 +4,7 @@ import { useState } from "react";
 import styles from "./RSVPForm.module.css";
 import FAQ from "./FAQ";
 import Schedule from "./Schedule";
+import FaqLink from "./FaqLink";
 
 //Empty in dev (Vite proxy handles /api); set VITE_API_URL in prod if the API lives elsewhere
 const API_URL = import.meta.env.VITE_API_URL || "";
@@ -103,12 +104,17 @@ function RSVPForm() {
 
   if (!verified) {
     return (
+      <>
       <form onSubmit={handleLookup} className={styles.form}>
         <label>
           Enter your Email
           <input
             name="email"
             type="email"
+            inputMode="email"
+            autoComplete="email"
+            autoCapitalize="none"
+            spellCheck={false}
             value={formData.email}
             onChange={handleChange}
             required
@@ -118,35 +124,53 @@ function RSVPForm() {
           Find My Invite
         </button>
         {status === "not-found" && (
-          <p>Sorry, we couldn't find that email on the guest list.</p>
+          <p className={styles.message} role="alert">
+            Sorry, we couldn&apos;t find that email on the guest list.
+          </p>
         )}
         {status === "server-error" && (
-          <p>
+          <p className={styles.message} role="alert">
             Something went wrong on our end and we couldn&apos;t check the list.
             Please try again in a moment.
           </p>
         )}
       </form>
+      <FaqLink />
+      </>
     );
   }
   //if verified, it continues...
 
   if (status === "success")
     return (
-      <div>
-        <p>Thank you for your RSVP! We look forward to seeing you :P </p>
-        <button onClick={handleEdit}>Edit RSVP</button>
+      <div className={styles.done}>
+        <div className={styles.thanks}>
+          <p className={styles.thanksText}>
+            Thank you for your RSVP! We look forward to seeing you :P
+          </p>
+          <button
+            type="button"
+            onClick={handleEdit}
+            className={styles.secondaryButton}
+          >
+            Edit RSVP
+          </button>
+        </div>
         {isAttending && <Schedule />}
         {isAttending && <FAQ />}
+        {/* Guests who aren't coming don't get the full FAQ, so link to it */}
+        {!isAttending && <FaqLink />}
       </div>
     );
 
   return (
+    <>
     <form onSubmit={handleSubmit} className={styles.form}>
       <label className={styles.label}>
         Name
         <input
           name="name"
+          autoComplete="name"
           value={formData.name}
           onChange={handleChange}
           required
@@ -158,6 +182,10 @@ function RSVPForm() {
         <input
           name="email"
           type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          spellCheck={false}
           value={formData.email}
           onChange={handleChange}
           required
@@ -181,6 +209,7 @@ function RSVPForm() {
         <input
           name="amountAttending"
           type="number"
+          inputMode="numeric"
           min="1"
           max={maxGuests}
           value={formData.amountAttending}
@@ -201,8 +230,14 @@ function RSVPForm() {
       <button type="submit" className={styles.button}>
         Submit RSVP
       </button>
-      {status === "error" && <p>Something went wrong. Please try again.</p>}
+      {status === "error" && (
+        <p className={styles.message} role="alert">
+          Something went wrong. Please try again.
+        </p>
+      )}
     </form>
+    <FaqLink />
+    </>
   );
 }
 

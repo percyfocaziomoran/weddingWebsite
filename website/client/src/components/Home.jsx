@@ -24,7 +24,7 @@ function Home() {
     ).matches;
     if (reduce) {
       cover.style.transform = `rotateY(${OPEN}deg)`;
-      if (hintRef.current) hintRef.current.style.opacity = "0";
+      if (hintRef.current) hintRef.current.style.visibility = "hidden";
       return;
     }
 
@@ -38,7 +38,8 @@ function Home() {
       const progress = total > 0 ? scrolled / total : 0;
       cover.style.transform = `rotateY(${CLOSED + progress * (OPEN - CLOSED)}deg)`;
       if (hintRef.current) {
-        hintRef.current.style.opacity = progress > 0.04 ? "0" : "1";
+        //visibility (not opacity) — the CSS nudge animation overrides inline opacity
+        hintRef.current.style.visibility = progress > 0.04 ? "hidden" : "visible";
       }
     };
     const onScroll = () => {

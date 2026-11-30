@@ -1,6 +1,7 @@
 //Percy
 //A page celebrating the pups. Edit the dogs array to change photos and bios.
 
+import { Link } from "react-router-dom";
 import styles from "./Dogs.module.css";
 
 const dogs = [
@@ -33,13 +34,26 @@ function Dogs() {
       <div className={styles.grid}>
         {dogs.map((dog) => (
           <div className={styles.card} key={dog.name}>
-            <img src={dog.photo} alt={dog.name} className={styles.photo} />
+            <img src={dog.photo} alt={dog.name} className={styles.photo} loading="lazy" decoding="async" />
             <h2 className={styles.name}>{dog.name}</h2>
             <p className={styles.tagline}>{dog.tagline}</p>
             <p className={styles.bio}>{dog.bio}</p>
           </div>
         ))}
       </div>
+
+      {/* On to the photo gallery */}
+      <Link to="/photogallery" className={styles.galleryLink}>
+        <span className={styles.galleryPhotos} aria-hidden="true">
+          <img src="/pug3.jpg" alt="" />
+          <img src="/fudge2.jpg" alt="" />
+          <img src="/pug9.jpg" alt="" />
+        </span>
+        <span className={styles.galleryKicker}>Need more pups?</span>
+        <span className={styles.galleryTitle}>
+          See them in our photo gallery <span aria-hidden="true">→</span>
+        </span>
+      </Link>
     </section>
   );
 }

@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Example Guest",
+    "email": "guest@example.com",
+    "maxGuests": 1
+  },
+  {
+    "name": "Example Couple",
+    "email": "couple@example.com",
+    "maxGuests": 2
+  }
+]

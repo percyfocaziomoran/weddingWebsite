@@ -76,3 +76,133 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Phones ---- */
+@media (max-width: 600px) {
+  .dogs {
+    padding: 32px 16px 48px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .grid {
+    max-width: 440px;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 600px) {
+  .dogs h1 {
+    margin-top: 0;
+  }
+
+  .intro {
+    margin-bottom: 1.25rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+}
+
+/* ---- Link to the photo gallery at the bottom ---- */
+.galleryLink {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 3.75rem auto 0;
+  padding: 1rem 2rem 1.1rem;
+  text-decoration: none;
+  background-color: var(--ivory);
+  border: 1px solid #e5ddc8;
+  border-top: 5px solid #f2d98d;
+  border-radius: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  rotate: 1deg;
+  transition:
+    translate 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Three little polaroids fanned out on top */
+.galleryPhotos {
+  display: flex;
+  justify-content: center;
+  margin: -46px 0 0.5rem;
+}
+
+.galleryPhotos img {
+  width: 74px;
+  height: 74px;
+  object-fit: cover;
+  background-color: #fff;
+  padding: 4px 4px 12px;
+  border-radius: 2px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.galleryPhotos img:nth-child(1) {
+  rotate: -10deg;
+  margin-right: -12px;
+}
+
+.galleryPhotos img:nth-child(2) {
+  rotate: 3deg;
+  position: relative;
+  z-index: 1;
+  translate: 0 -6px;
+}
+
+.galleryPhotos img:nth-child(3) {
+  rotate: 11deg;
+  margin-left: -12px;
+}
+
+.galleryKicker {
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.galleryTitle {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--green);
+}
+
+@media (hover: hover) {
+  .galleryLink:hover {
+    translate: 0 -3px;
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.galleryLink:focus-visible {
+  outline: 2px solid #f2d98d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .galleryLink {
+    margin-top: 3.25rem;
+    padding: 0.9rem 1.25rem 1rem;
+    rotate: 0.5deg;
+  }
+
+  .galleryTitle {
+    font-size: 1.2rem;
+  }
+
+  .galleryPhotos img {
+    width: 64px;
+    height: 64px;
+  }
+}

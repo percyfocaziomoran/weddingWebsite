@@ -1,0 +1,259 @@
+/* ---- Site navigation ---- */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20; /* keeps nav above the book and stickers */
+  background-color: var(--ivory);
+  border-bottom: 2px solid var(--silver);
+  box-shadow: 0 2px 10px rgba(7, 58, 0, 0.08);
+  padding: 14px 16px;
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+
+/* The compact phone bar (names + menu button) is hidden on wider screens */
+.brand,
+.toggle,
+.scrim {
+  display: none;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: clamp(14px, 1.8vw, 30px);
+}
+
+.link {
+  position: relative;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--green);
+  padding: 2px 4px;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+/* Little grow-and-underline flourish */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background-color: var(--green-light);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.2s ease;
+}
+
+/* The page you're on keeps its underline */
+.active::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    color: var(--green-light);
+    transform: translateY(-2px);
+  }
+  .link:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.link:focus-visible,
+.toggle:focus-visible,
+.brand:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---- Phones, tablets & small laptops: collapse into a menu ---- */
+@media (max-width: 1100px) {
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px 8px 18px;
+    padding-top: max(8px, env(safe-area-inset-top));
+  }
+
+  .brand {
+    display: block;
+    font-family: var(--script);
+    font-size: 1.85rem;
+    line-height: 1.2;
+    color: var(--green);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .brandAmp {
+    color: var(--blush);
+  }
+
+  /* 44px square tap target with an animated "hamburger" icon */
+  .toggle {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--green);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .toggle:active {
+    background-color: rgba(7, 58, 0, 0.08);
+  }
+
+  .bars,
+  .bars::before,
+  .bars::after {
+    display: block;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition:
+      transform 0.25s ease,
+      opacity 0.2s ease;
+  }
+
+  .bars {
+    position: relative;
+  }
+
+  .bars::before,
+  .bars::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .bars::before {
+    top: -7px;
+  }
+
+  .bars::after {
+    top: 7px;
+  }
+
+  .isOpen .bars {
+    background-color: transparent;
+  }
+
+  .isOpen .bars::before {
+    transform: translateY(7px) rotate(45deg);
+    background-color: var(--green);
+  }
+
+  .isOpen .bars::after {
+    transform: translateY(-7px) rotate(-45deg);
+    background-color: var(--green);
+  }
+
+  /* Drop-down panel of links */
+  .links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 0;
+    padding: 6px 0 14px;
+    background-color: var(--ivory);
+    border-bottom: 2px solid var(--silver);
+    box-shadow: 0 14px 24px rgba(7, 58, 0, 0.16);
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    /* hidden state */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+
+  .isOpen .links {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .link {
+    display: block;
+    font-size: 1.35rem;
+    padding: 12px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(199, 204, 209, 0.45);
+  }
+
+  .link:first-child {
+    border-top: 0;
+  }
+
+  .link::after {
+    display: none;
+  }
+
+  .active {
+    color: var(--green-light);
+    background-color: rgba(242, 217, 141, 0.28);
+  }
+
+  .link:active {
+    background-color: rgba(7, 58, 0, 0.06);
+  }
+
+  /* Dimmed backdrop below the open menu */
+  .scrim {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    height: 100dvh;
+    background-color: rgba(20, 12, 4, 0.35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+
+  .isOpen .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link,
+  .links,
+  .bars,
+  .bars::before,
+  .bars::after,
+  .scrim {
+    transition: none;
+  }
+}

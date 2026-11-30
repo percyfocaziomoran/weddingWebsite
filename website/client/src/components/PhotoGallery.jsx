@@ -1,5 +1,6 @@
 /* //Percy */
 
+import { Link } from "react-router-dom";
 import styles from "./PhotoGallery.module.css";
 
 //Add your photos here. Drop image files into client/public/ and list them below.
@@ -50,6 +51,22 @@ function PhotoGallery() {
       <h1>Photo Gallery</h1>
       <p className={styles.intro}></p>
 
+      {/* Link to the dogs' own page */}
+      <Link to="/dogs" className={styles.dogsLink}>
+        <span className={styles.dogFaces} aria-hidden="true">
+          <img src="/pug7.jpg" alt="" />
+          <img src="/pug1.jpeg" alt="" />
+          <img src="/fudgetp.jpg" alt="" />
+        </span>
+        <span className={styles.dogsText}>
+          <span className={styles.dogsKicker}>Our Dogs</span>
+          <span className={styles.dogsTitle}>Meet Hazel, Potato &amp; Fudge</span>
+        </span>
+        <span className={styles.dogsArrow} aria-hidden="true">
+          →
+        </span>
+      </Link>
+
       <div className={styles.grid}>
         {photos.map((photo, i) =>
           photo.src ? (
@@ -58,6 +75,8 @@ function PhotoGallery() {
                 src={photo.src}
                 alt={photo.caption || ""}
                 className={styles.photo}
+                loading="lazy"
+                decoding="async"
               />
               {photo.caption && (
                 <figcaption className={styles.caption}>

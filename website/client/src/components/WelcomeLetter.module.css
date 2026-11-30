@@ -1,0 +1,352 @@
+/* ---- Welcome letter, resting on the same wooden table as the book ---- */
+
+.table {
+  position: relative;
+  padding: 72px 20px 96px;
+  background-color: #8f6238;
+  background-image:
+    radial-gradient(
+      ellipse at 50% 30%,
+      rgba(255, 240, 210, 0.22),
+      rgba(0, 0, 0, 0) 60%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(40, 22, 8, 0.35),
+      rgba(40, 22, 8, 0) 90px
+    ),
+    url("/wood-tile.jpg");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size: cover, 100% 90px, auto;
+}
+
+/* Holds the letter and the sheet underneath; slides in as one */
+.stack {
+  position: relative;
+  max-width: 620px;
+  margin: 0 auto;
+  rotate: -0.8deg;
+
+  /* starting point for the slide-in */
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity 0.8s ease,
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* A second sheet peeking out underneath */
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--cream);
+  border: 1px solid #e5ddc8;
+  border-radius: 3px;
+  rotate: 2.6deg;
+  box-shadow: 0 14px 30px rgba(30, 16, 4, 0.3);
+}
+
+/* The sheet of paper */
+.letter {
+  position: relative;
+  padding: 64px 56px 48px;
+  box-sizing: border-box;
+  text-align: left;
+  color: var(--green);
+  background-color: var(--ivory);
+  /* faint ruled lines, like good writing paper */
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(217, 139, 139, 0) 0,
+      rgba(217, 139, 139, 0) 40px,
+      rgba(217, 139, 139, 0.35) 40px,
+      rgba(217, 139, 139, 0.35) 41px,
+      rgba(217, 139, 139, 0) 41px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 31px,
+      rgba(15, 110, 86, 0.09) 31px,
+      rgba(15, 110, 86, 0.09) 32px
+    );
+  border: 1px solid #e5ddc8;
+  border-radius: 3px;
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.08),
+    0 22px 44px rgba(30, 16, 4, 0.45);
+}
+
+/* ---- Wax seal ---- */
+.seal {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  width: 72px;
+  height: 72px;
+  margin-left: -36px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ef8a62 0%,
+    #d85a30 45%,
+    #a83e1c 100%
+  );
+  /* slightly uneven, like poured wax */
+  border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+  box-shadow:
+    0 4px 10px rgba(60, 20, 5, 0.45),
+    inset 0 -3px 6px rgba(90, 25, 5, 0.45),
+    inset 0 3px 5px rgba(255, 200, 170, 0.35);
+  rotate: -8deg;
+}
+
+/* Pressed inner ring */
+.seal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  border: 2px solid rgba(120, 35, 10, 0.45);
+  box-shadow: 0 1px 0 rgba(255, 190, 160, 0.35);
+}
+
+.seal span {
+  position: relative;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  color: #fbe3d6;
+  text-shadow: 0 -1px 0 rgba(110, 30, 8, 0.7);
+}
+
+/* ---- Writing ---- */
+.place {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--green-light);
+  text-align: right;
+  margin: 0 0 1.25rem;
+}
+
+.greeting {
+  font-family: var(--script);
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: 0;
+  color: var(--green);
+  margin: 0 0 1rem;
+}
+
+.body p {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  line-height: 1.6;
+  margin: 0 0 1rem;
+  /* first lines read like they're indented on the paper */
+  text-indent: 1.5em;
+}
+
+.body strong {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.body em {
+  font-family: var(--hand);
+  font-style: normal;
+  font-size: 1.35em;
+  line-height: 1;
+  color: var(--blush);
+}
+
+.closing {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  margin: 1.75rem 0 0;
+}
+
+.signature {
+  font-family: var(--script);
+  font-size: 3rem;
+  line-height: 1.1;
+  color: var(--green);
+  margin: 0.25rem 0 0;
+  rotate: -3deg;
+  transform-origin: left center;
+}
+
+.amp {
+  color: var(--blush);
+}
+
+/* ---- Buttons ---- */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 2.25rem;
+  padding-top: 1.5rem;
+  border-top: 1px dashed rgba(7, 58, 0, 0.2);
+}
+
+.primary,
+.secondary {
+  display: inline-block;
+  min-height: 44px;
+  box-sizing: border-box;
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.8rem;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.primary {
+  color: var(--ivory);
+  background-color: var(--green);
+  box-shadow: 0 4px 0 var(--green-light);
+}
+
+.secondary {
+  color: var(--green);
+  background-color: transparent;
+  border: 2px solid var(--green);
+}
+
+@media (hover: hover) {
+  .primary:hover,
+  .secondary:hover {
+    transform: translateY(-2px);
+  }
+  .primary:hover {
+    background-color: var(--green-light);
+  }
+  .secondary:hover {
+    background-color: rgba(7, 58, 0, 0.06);
+  }
+}
+
+.primary:focus-visible,
+.secondary:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 3px;
+}
+
+/* ---- Phones ---- */
+@media (max-width: 600px) {
+  .table {
+    padding: 56px 14px 64px;
+  }
+
+  .stack {
+    rotate: -0.5deg;
+  }
+
+  .letter {
+    padding: 52px 22px 32px 30px;
+    background-image:
+      linear-gradient(
+        to right,
+        rgba(217, 139, 139, 0) 0,
+        rgba(217, 139, 139, 0) 16px,
+        rgba(217, 139, 139, 0.35) 16px,
+        rgba(217, 139, 139, 0.35) 17px,
+        rgba(217, 139, 139, 0) 17px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 29px,
+        rgba(15, 110, 86, 0.09) 29px,
+        rgba(15, 110, 86, 0.09) 30px
+      );
+  }
+
+  .stack::before {
+    rotate: 1.8deg;
+  }
+
+  .seal {
+    width: 62px;
+    height: 62px;
+    top: -30px;
+    margin-left: -31px;
+  }
+
+  .seal span {
+    font-size: 0.85rem;
+  }
+
+  .greeting {
+    font-size: 2.2rem;
+  }
+
+  .body p {
+    font-size: 1.1rem;
+    line-height: 1.55;
+  }
+
+  .signature {
+    font-size: 2.6rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .primary,
+  .secondary {
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack {
+    opacity: 1;
+    translate: 0 0;
+    transition: none;
+  }
+}
+
+/* Links written into the letter */
+.body a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--blush);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .body a:hover {
+    color: var(--blush);
+  }
+}
+
+.body a:focus-visible {
+  outline: 2px solid var(--green-light);
+  outline-offset: 2px;
+  border-radius: 2px;
+}

@@ -10,6 +10,8 @@ import "./App.css";
 import PhotoGalleryPage from "./pages/PhotoGallery";
 import AdminPage from "./pages/AdminPage";
 import DogsPage from "./pages/DogsPage";
+import TravelPage from "./pages/TravelPage";
+import VisitingCorkPage from "./pages/VisitingCorkPage";
 
 function App() {
   return (
@@ -24,6 +26,8 @@ function App() {
         <Route path="/rsvp" element={<RSVPPage />} />
         <Route path="/photogallery" element={<PhotoGalleryPage />} />
         <Route path="/dogs" element={<DogsPage />} />
+        <Route path="/travel" element={<TravelPage />} />
+        <Route path="/visiting-cork" element={<VisitingCorkPage />} />
         <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </BrowserRouter>

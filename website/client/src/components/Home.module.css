@@ -11,6 +11,8 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh; /* steady height on phones while the address bar shows/hides */
+  overflow: clip; /* the opening cover can swing past the screen edge on phones */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,7 +70,7 @@
   z-index: 0;
   left: 50%;
   top: 62%;
-  width: 340px;
+  width: min(340px, 92vw);
   height: 70px;
   transform: translateX(-50%);
   background: radial-gradient(
@@ -167,10 +169,12 @@
     background-color 0.15s ease;
 }
 
-.cta:hover {
-  background-color: var(--green-light);
-  transform: translateY(-3px) scale(1.05);
-  box-shadow: 0 8px 0 var(--green-light);
+@media (hover: hover) {
+  .cta:hover {
+    background-color: var(--green-light);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 0 var(--green-light);
+  }
 }
 
 .cta:active {
@@ -269,7 +273,8 @@
 /* ---- Scroll hint ---- */
 .hint {
   position: absolute;
-  bottom: 8%;
+  bottom: calc(8% + env(safe-area-inset-bottom));
+  z-index: 2; /* sit above the book, not behind it */
   font-family: var(--serif);
   font-style: italic;
   font-size: 1rem;
@@ -293,10 +298,44 @@
   }
 }
 
-/* ---- Smaller screens: scale the whole book down ---- */
+/* ---- Smaller screens ----
+   Scale the page AND the cover together (previously only the cover shrank,
+   leaving the inside page poking out from behind it). */
 @media (max-width: 640px) {
-  .book {
-    transform: rotateX(6deg) scale(0.8);
+  .stage {
+    /* Nudge the book down a little so it sits in the middle of the
+       visible area below the sticky menu bar */
+    padding-top: 56px;
+    box-sizing: border-box;
+  }
+
+  .welcomeScript {
+    font-size: 2.1rem;
+  }
+
+  .cta {
+    padding: 0.6rem 2rem;
+  }
+
+  .hint {
+    bottom: calc(3% + env(safe-area-inset-bottom));
+  }
+}
+
+/* Very narrow phones (e.g. iPhone SE 1st gen, small Androids) */
+@media (max-width: 360px) {
+  .bookWrap {
+    scale: 0.88;
+  }
+}
+
+/* Short screens (phones in landscape) – keep the whole book in view */
+@media (max-height: 560px) {
+  .bookWrap {
+    scale: 0.7;
+  }
+  .stage {
+    padding-top: 40px;
   }
 }
 

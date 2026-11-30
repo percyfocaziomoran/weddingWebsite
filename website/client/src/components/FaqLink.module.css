@@ -1,0 +1,92 @@
+/* ---- "Got questions? Read our FAQ" card ---- */
+.faqLink {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 3rem auto 0;
+  padding: 0.85rem 1.75rem 0.85rem 0.9rem;
+  text-align: left;
+  text-decoration: none;
+  background-color: var(--ivory);
+  border: 1px solid #e5ddc8;
+  border-top: 5px solid #f2d98d;
+  border-radius: 6px;
+  box-shadow: 0 10px 22px rgba(30, 16, 4, 0.32);
+  rotate: 1.2deg;
+  transition:
+    translate 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+/* Little coral "wax" circle with a question mark, echoing the letter's seal */
+.faqMark {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: 1.4rem;
+  color: #fbe3d6;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ef8a62 0%,
+    #d85a30 50%,
+    #a83e1c 100%
+  );
+  box-shadow:
+    0 3px 6px rgba(60, 20, 5, 0.35),
+    inset 0 -2px 4px rgba(90, 25, 5, 0.4);
+  rotate: -8deg;
+}
+
+.faqText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.faqKicker {
+  font-family: var(--serif);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--blush);
+}
+
+.faqTitle {
+  font-family: var(--display);
+  font-size: 1.35rem;
+  color: var(--green);
+}
+
+@media (hover: hover) {
+  .faqLink:hover {
+    translate: 0 -3px;
+    box-shadow: 0 14px 28px rgba(30, 16, 4, 0.4);
+  }
+}
+
+.faqLink:focus-visible {
+  outline: 2px solid #f2d98d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+  .faqLink {
+    margin-top: 2.5rem;
+    rotate: 0.6deg;
+  }
+
+  .faqTitle {
+    font-size: 1.2rem;
+  }
+}

@@ -7,6 +7,9 @@ client/node_modules/
 server/.env
 *.local
 
+# Private guest list (names + emails) — used by server/seedGuestList.js
+server/guestList.json
+
 # Build output
 client/dist/
 

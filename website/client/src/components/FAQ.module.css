@@ -49,8 +49,10 @@
   font-family: var(--display);
   font-size: 1.15rem;
   color: var(--green);
+  line-height: 1.35;
   cursor: pointer;
   list-style: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .question::-webkit-details-marker {
@@ -65,7 +67,7 @@
 }
 
 .item[open] .question::before {
-  content: "\2212 "; /* minus sign */
+  content: "\2212\00a0"; /* minus sign + non-breaking space, so it lines up with the + */
 }
 
 .answer {
@@ -81,4 +83,76 @@
     border-left: 5px solid #f2d98d;
     border-radius: 0 14px 14px 0;
   }
+}
+
+/* ---- Phones ---- */
+@media (max-width: 600px) {
+  .faq {
+    padding: 32px 16px 48px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .faq h1 {
+    margin-top: 0;
+  }
+
+  .list {
+    margin-top: 1.25rem;
+  }
+
+  /* Make the whole question row an easy tap target */
+  .item {
+    padding: 0;
+  }
+
+  .question {
+    display: block;
+    font-size: 1.05rem;
+    padding: 0.95rem 1rem;
+    padding-left: 2.2rem;
+    text-indent: -1.2rem; /* hang the +/- so wrapped lines align */
+  }
+
+  .answer {
+    margin: 0;
+    padding: 0 1rem 1rem;
+  }
+}
+
+/* Links inside answers */
+.answer a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--blush);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .answer a:hover {
+    color: var(--blush);
+  }
+}
+
+/* Separate sections inside one answer (e.g. dress code for each day) */
+.dressCode {
+  display: block;
+  padding-left: 0.85rem;
+  border-left: 3px solid #f2d98d;
+}
+
+.dressCode + .dressCode {
+  margin-top: 0.85rem;
+}
+
+.dressLabel {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.1rem;
 }

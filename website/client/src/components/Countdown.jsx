@@ -4,7 +4,7 @@
 import { useEffect, useState } from "react";
 import styles from "./Countdown.module.css";
 
-const WEDDING_DAY = new Date("2027-09-18T00:00:00");
+const WEDDING_DAY = new Date("2027-08-21T00:00:00");
 function daysUntilWedding() {
   const msPerDay = 1000 * 60 * 60 * 24;
   return Math.max(0, Math.ceil((WEDDING_DAY - new Date()) / msPerDay));

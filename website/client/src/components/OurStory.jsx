@@ -1,5 +1,6 @@
 //Percy Focazio-Moran
 
+import { Link } from "react-router-dom";
 import styles from "./OurStory.module.css";
 
 const events = [
@@ -35,10 +36,16 @@ const events = [
     img: "amsterdam.jpeg",
   },
   {
+    date: "27 July 2025",
+    title: "Visit to London",
+    detail: "...",
+    img: "shakespeare.jpeg",
+  },
+  {
     date: "14 February 2026",
     title: "Engagement rings",
     detail: "We made our rings together in a Dublin jewellery shop.",
-    img: "",
+    img: "valentines2026.jpg",
   },
   {
     date: "29 July 2026",
@@ -46,6 +53,12 @@ const events = [
     detail:
       "Elliott took Percy night kayaking in a bioluminescent lake before getting down on one knee.",
     img: "/loughhyne2.jpg",
+  },
+  {
+    date: "August 2026",
+    title: "First Dates Background Date Filming",
+    detail: "...",
+    img: "firstdates.jpg",
   },
   {
     date: "18 August 2026",
@@ -58,11 +71,23 @@ const events = [
     date: "29 August 2026",
     title: "Engagement Dinner",
     detail: "Close family meetup to celebrate",
-    img: "",
+    img: "engagementparty2.jpg",
+  },
+  {
+    date: "October 2026",
+    title: "Visit to Paris",
+    detail: "...",
+    img: "paris.jpg",
+  },
+  {
+    date: "22 November 2026",
+    title: "Visit to Arizona",
+    detail: "Claire's wedding...",
+    img: "claireswedding.jpeg",
   },
   {
     date: "20 August 2027",
-    title: "Rehearsal Dinner",
+    title: "Welcome Party",
     detail: "",
     img: "",
   },
@@ -71,12 +96,7 @@ const events = [
     title: "We get married!",
     detail: "The Address Hotel, Cork",
     img: "/sticker10.jpg",
-  },
-  {
-    date: "22 August 2027",
-    title: "Day After Shenanigans",
-    detail: "",
-    img: "",
+    rsvp: true, //shows the post-it RSVP note beside this card
   },
 ];
 
@@ -95,14 +115,40 @@ function OurStory() {
                   src={event.img}
                   alt={event.title}
                   className={styles.eventPhoto}
+                  loading="lazy"
+                  decoding="async"
                 />
               )}
               <h2 className={styles.eventTitle}>{event.title}</h2>
               <p className={styles.eventDetail}>{event.detail}</p>
             </div>
+
+            {/* Post-it note stuck beside the big day */}
+            {event.rsvp && (
+              <Link to="/rsvp" className={styles.postIt}>
+                <span className={styles.postItAsk}>Will you be there?</span>
+                <span className={styles.postItCta}>RSVP here!</span>
+                <span className={styles.postItHeart} aria-hidden="true">
+                  ♥
+                </span>
+              </Link>
+            )}
           </div>
         ))}
       </div>
+
+      {/* On to the photo gallery */}
+      <Link to="/photogallery" className={styles.galleryLink}>
+        <span className={styles.galleryPhotos} aria-hidden="true">
+          <img src="/us1.jpg" alt="" />
+          <img src="/us2.jpg" alt="" />
+          <img src="/us4.jpg" alt="" />
+        </span>
+        <span className={styles.galleryKicker}>Want to see more?</span>
+        <span className={styles.galleryTitle}>
+          Visit our photo gallery <span aria-hidden="true">→</span>
+        </span>
+      </Link>
 
       <img src="/sticker3.PNG" className={styles.sticker3} alt="" />
       <img src="/sticker1.PNG" className={styles.sticker1} alt="" />

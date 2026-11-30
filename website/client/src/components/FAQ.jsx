@@ -1,12 +1,27 @@
 //Percy
 
+import { Link } from "react-router-dom";
 import styles from "./FAQ.module.css";
 
 const questions = [
   {
     question: "What should I wear?",
-    answer:
-      "Our guest dress code is Colourful and Vibrant! Please wear colours and we encourage you to wear fun pieces you wouldn't usually find.",
+    answer: (
+      <>
+        <span className={styles.dressCode}>
+          <strong className={styles.dressLabel}>
+            Welcome party · 20 August
+          </strong>
+          More details coming soon!
+        </span>
+        <span className={styles.dressCode}>
+          <strong className={styles.dressLabel}>Wedding · 21 August</strong>
+          Our guest dress code is Colourful and Vibrant! Please wear colours
+          and we encourage you to wear fun pieces you wouldn&apos;t usually
+          find.
+        </span>
+      </>
+    ),
   },
   {
     question: "Can I bring a plus one?",
@@ -29,8 +44,41 @@ const questions = [
       "There is parking available at our venue and across the street at Griffith College Cork.",
   },
   {
-    question: "Do you have any gift registry?",
-    answer: "More information available on our gift registry page!",
+    question: "Should I rent a car?",
+    answer: (
+      <>
+        If you can, we&apos;d recommend skipping the car! Cork city is easy to
+        get around on foot, by bus or by taxi, and our venue is only a short
+        taxi ride from the train station and city centre. Buses also run
+        straight from Cork Airport into the city, and parking at the venue is
+        limited. You can find all the details on our{" "}
+        <Link to="/travel">Travel page</Link>.
+      </>
+    ),
+  },
+  {
+    question: "What is there to do in Cork?",
+    answer: (
+      <>
+        Loads! Cork has amazing food, cosy pubs, history and gorgeous day trips
+        along the coast. We&apos;ve put together our favourite spots, from the
+        market where we had our first date to the lake where Eli proposed, in
+        our <Link to="/visiting-cork">guide to visiting Cork</Link>. For help
+        getting here and getting around, see our{" "}
+        <Link to="/travel">Travel page</Link>.
+      </>
+    ),
+  },
+  {
+    question: "Do you have a gift registry?",
+    answer: (
+      <>
+        Your presence is the best gift! But if you&apos;d like to give
+        something, we have a honeymoon fund instead of a registry. You can find
+        all the details on our{" "}
+        <Link to="/honeymoon-fund">Honeymoon Fund page</Link>.
+      </>
+    ),
   },
 ];
 
